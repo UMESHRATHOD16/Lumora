@@ -34,7 +34,8 @@ WishVerse2027/
 Open `index.html` (or `hmm.html`) directly in your browser, or run a quick local server:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 (for mac)
+python -m http.server 8000 (for windows)
 ```
 
 Then visit `http://localhost:8000`.
