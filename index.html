@@ -307,6 +307,132 @@
       gap: 7px;
     }
 
+    /* ── About Dropdown Button & Panel ────────────────────────── */
+    .about-caret {
+      display: inline-block;
+      font-size: 10px;
+      line-height: 1;
+      transition: transform 0.22s ease;
+    }
+
+    #aboutBtn[aria-expanded="true"] .about-caret {
+      transform: rotate(180deg);
+    }
+
+    .about-panel {
+      position: fixed;
+      top: max(62px, calc(env(safe-area-inset-top) + 52px));
+      right: max(18px, env(safe-area-inset-right));
+      z-index: 45;
+      width: min(296px, calc(100vw - 28px));
+      padding: 20px 20px 15px;
+      border-radius: 3px;
+      color: #2f2113;
+      background-color: #f6eed9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(135deg, #b84233 0 10px, #f6eed9 10px 17px, #2b558e 17px 27px, #f6eed9 27px 34px);
+      background-size: 140px 140px, 100% 5px;
+      background-repeat: repeat, no-repeat;
+      background-position: 0 0, 0 0;
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.58),
+        0 4px 10px rgba(0, 0, 0, 0.3),
+        inset 0 0 36px rgba(140, 100, 48, 0.14);
+      transform-origin: top right;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px) rotate(3deg) scale(0.95);
+      transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .about-panel.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) rotate(1.2deg) scale(1);
+    }
+
+    .about-stamp {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(162, 59, 43, 0.42);
+      box-shadow: inset 0 0 0 1px rgba(162, 59, 43, 0.2);
+      color: rgba(162, 59, 43, 0.68);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font: 700 7px/1.15 "Courier Prime", monospace;
+      letter-spacing: 0.08em;
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+
+    .about-title {
+      margin: 4px 46px 10px 0;
+      font: italic 500 19px/1.2 "Fraunces", serif;
+      color: #26190c;
+    }
+
+    .about-copy {
+      margin: 0 0 10px;
+      font: 400 12.5px/1.58 "Inter", sans-serif;
+      color: rgba(47, 33, 19, 0.88);
+    }
+
+    .about-copy-muted {
+      margin: 0 0 12px;
+      font: 400 11.5px/1.5 "Inter", sans-serif;
+      color: rgba(74, 52, 30, 0.72);
+    }
+
+    .about-stub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(94, 68, 36, 0.34);
+      font: 700 9px/1.2 "Courier Prime", monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(94, 68, 36, 0.74);
+    }
+
+    .about-link {
+      border: 0;
+      background: none;
+      padding: 0;
+      color: #a63a2a;
+      font: 700 10.5px/1 "Courier Prime", monospace;
+      letter-spacing: 0.04em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .about-link:hover {
+      color: #6e2217;
+    }
+
+    @media (max-width: 560px) {
+      .about-panel {
+        right: 12px;
+        top: max(92px, calc(env(safe-area-inset-top) + 84px));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-panel,
+      .about-caret {
+        transition-duration: 0.05s;
+      }
+    }
+
     .chip {
       display: inline-flex;
       align-items: center;
@@ -1558,8 +1684,27 @@
       </button>
       <button type="button" class="chip chip-icon" id="orbitBtn" title="Pause or resume rotation"
         aria-label="Pause or resume rotation">⏸</button>
+      <button type="button" class="chip" id="aboutBtn" aria-expanded="false" aria-controls="aboutPanel">
+        About <span class="about-caret" aria-hidden="true">▾</span>
+      </button>
     </div>
   </header>
+
+  <!-- About Lumora Airmail Slip Dropdown -->
+  <section class="about-panel" id="aboutPanel" aria-label="About Lumora" hidden>
+    <div class="about-stamp" aria-hidden="true">LUMORA<br>★ 2027 ★</div>
+    <h2 class="about-title">a little note on Lumora</h2>
+    <p class="about-copy">
+      Turn a New Year wish into a small trip across the world. Pick a spot on the globe, write on the paper sheet (or roll the dice for a cute one), and launch a rocket there.
+    </p>
+    <p class="about-copy-muted">
+      When it lands, you get a link to send on WhatsApp or SMS so your friend can track the flight and unfold your note. You can also tap the satellites or sky just for fun.
+    </p>
+    <div class="about-stub">
+      <span>no account · lives in the link</span>
+      <button type="button" class="about-link" id="aboutWriteBtn">write one →</button>
+    </div>
+  </section>
 
   <!-- Satellite Click Telemetry Chip -->
   <div class="sat-card" id="satCard" role="status" aria-live="polite">
@@ -2816,9 +2961,44 @@
         $('orbitBtn').textContent = autoRotate ? '⏸' : '▶';
       };
 
+      /* ── About Dropdown Toggle ────────────────────────────────── */
+      function setAboutOpen(open) {
+        const panel = $('aboutPanel');
+        const btn = $('aboutBtn');
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          panel.hidden = false;
+          requestAnimationFrame(() => panel.classList.add('show'));
+        } else {
+          panel.classList.remove('show');
+          setTimeout(() => {
+            if (btn.getAttribute('aria-expanded') === 'false') panel.hidden = true;
+          }, 240);
+        }
+      }
+      $('aboutBtn').onclick = e => {
+        e.stopPropagation();
+        AUDIO.sfx.click();
+        setAboutOpen($('aboutBtn').getAttribute('aria-expanded') !== 'true');
+      };
+      $('aboutWriteBtn').onclick = () => {
+        setAboutOpen(false);
+        openPaperDialog();
+      };
+      document.addEventListener('pointerdown', e => {
+        if ($('aboutBtn').getAttribute('aria-expanded') !== 'true') return;
+        if (!e.target.closest('#aboutPanel, #aboutBtn')) setAboutOpen(false);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && $('aboutBtn').getAttribute('aria-expanded') === 'true') {
+          setAboutOpen(false);
+          $('aboutBtn').focus();
+        }
+      });
+
       // Fun sky tap sparks (when not dragging or clicking UI/globe buttons)
       addEventListener('pointerdown', e => {
-        if (e.target.closest('button, dialog, header, .bottom-dock')) return;
+        if (e.target.closest('button, dialog, header, .bottom-dock, #aboutPanel')) return;
         emit(e.clientX, e.clientY, 18, 4.2, null, 0.06);
         AUDIO.sfx.sparkle();
       });
