@@ -41,25 +41,6 @@ Then visit `http://localhost:8000`.
 
 > **Note:** Shareable wish links use the URL currently in your address bar. Links created from `file://` or `localhost` / `127.0.0.1` only work on your device — deploy online so friends can open them on WhatsApp, SMS, or any phone.
 
-## Deploy Online (Free)
-
-### Option 1: Vercel CLI (fast)
-```bash
-cd "/Users/rathodumesh/Desktop/VS CODE/WishVerse2027"
-vercel login
-vercel --prod
-```
-
-### Option 2: Netlify Drop (no CLI)
-1. Go to https://app.netlify.com/drop
-2. Drag the `WishVerse2027` folder (containing `index.html`) into the browser.
-3. Share wishes generated from your live `https://...netlify.app` link.
-
-### Option 3: GitHub Pages
-1. Push this folder to a public GitHub repository.
-2. Go to **Settings → Pages**.
-3. Set **Source** to **Deploy from a branch** → `main` / `/ (root)` and click **Save**.
-
 ## Tech Stack
 
 - **Three.js `0.160.0`** — 3D rocket, satellites, orbital rings, raycasting & lighting
